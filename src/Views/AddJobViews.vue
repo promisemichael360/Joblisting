@@ -195,16 +195,16 @@ const form=reactive({
 })
 const route = useRoute()
 const jobId=route.params.id
-const job=ref(null)
+// const job=ref(null)
 
-const getJobsFromStorage =() =>{
-  const jobb=JSON.parse(localStorage.getItem("jobs"))
-  console.log(jobb);
-  job.value = jobb
-}
-onMounted(()=>{
-  getJobsFromStorage()
-})
+// const getJobsFromStorage =() =>{
+//   const jobb=JSON.parse(localStorage.getItem("jobs"))
+//   console.log(jobb);
+//   job.value = jobb
+// }
+// onMounted(()=>{
+//   getJobsFromStorage()
+// })
 
 
 
@@ -235,11 +235,13 @@ const handleSubmit = () => {
   }
   // console.log(newJob);
   const jobb=JSON.parse(localStorage.getItem("jobs"))
+  //const newArray=[]
+  //Array.isArray(jobb) && jobb ? localStorage.setItem('jobs', JSON.stringify(jobb.concat(newJob))): localStorage.setItem('jobs', JSON.stringify(newArray.concat(newJob)))
 
   if (Array.isArray(jobb) && jobb) {
     localStorage.setItem('jobs', JSON.stringify(jobb.concat(newJob)))
   }else{
-    const newArray = []
+   const newArray = []
     
     localStorage.setItem('jobs', JSON.stringify(newArray.concat(newJob)))
     

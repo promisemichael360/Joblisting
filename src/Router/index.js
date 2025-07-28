@@ -38,7 +38,7 @@ const router=createRouter({
             name:"notFound",
             component:NotFoundViews
         },
-        
+         
     ]
 })
 export default router

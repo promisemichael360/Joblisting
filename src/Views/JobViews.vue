@@ -8,8 +8,8 @@
        <div class="grid grid-cols-1 md:grid-cols-70/30 w-full gap-6">
         
          <div>
-           <div 
-             class="bg-white p-6 rounded-lg shadow-md text-center md:text-left"
+           <div  
+             class="bg-white p-6 rounded-lg shadow-md text-center md:text-left" 
            >
              <div class="text-gray-500 mb-4">{{singleItem[0].type}}</div>
              <h1 class="text-3xl font-bold mb-4">{{singleItem[0].title}}</h1>

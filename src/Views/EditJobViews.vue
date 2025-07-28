@@ -199,6 +199,7 @@ const jobs = ref([]);
 const getJobsFromStorage = () => {
   const storedJobs = JSON.parse(localStorage.getItem('jobs'));
   jobs.value = Array.isArray(storedJobs) ? storedJobs : [];
+  console.log(storedJobs,"storedJobs");
 };
 
 const populateForm = () => {
@@ -233,13 +234,16 @@ const handleSubmit = () => {
   };
 
   const jobIndex = jobs.value.findIndex((job) => job.id == jobId);
+  console.log(jobIndex,"jobIndex");
   if (jobIndex !== -1) {
     jobs.value[jobIndex] = updatedJob;
+    console.log(jobs.value[jobIndex],"index");
   } else {
     jobs.value.push(updatedJob);
   }
 
   localStorage.setItem('jobs', JSON.stringify(jobs.value));
+  console.log(jobs.value);
   toast.success('Job was updated successfully');
   router.push('/jobs');
 };
